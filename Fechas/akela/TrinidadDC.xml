@@ -1,0 +1,823 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TrinidadDC</name>
+    </assembly>
+    <members>
+        <member name="T:Trinidad.DatosComunes.DiasDeLaSemana">
+            <summary>
+            Representa los días de la semana.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.DiasDeLaSemana.Lunes">
+            <summary>
+            Lunes
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.DiasDeLaSemana.Martes">
+            <summary>
+            Martes
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.DiasDeLaSemana.Miercoles">
+            <summary>
+            Miércoles
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.DiasDeLaSemana.Jueves">
+            <summary>
+            Jueves
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.DiasDeLaSemana.Viernes">
+            <summary>
+            Viernes
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.DiasDeLaSemana.Sabado">
+            <summary>
+            Sábado
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.DiasDeLaSemana.Domingo">
+            <summary>
+            Domingo
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.CodigoPostal">
+            <summary>
+            Representa un código postal de una localidad específica.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.CodigoPostal.id">
+            <summary>
+            Id del código postal.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.CodigoPostal.codigo">
+            <summary>
+            Código Postal.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.CodigoPostal.localidad">
+            <summary>
+            Nombre de la localidad del código postal.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.CodigoPostal.provincia">
+            <summary>
+            Nombre de la provincia a la que pertenece el código postal.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.CodigoPostal.letraProvincia">
+            <summary>
+            Letra de la provincia a la que pertenece el código postal.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.CodigoPostal.observaciones">
+            <summary>
+            Observaciones del código postal.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.CodigoPostal.#ctor(System.Int32)">
+            <summary>
+            Inicializa una nueva instancia de la clase CodigoPostal inicializada de acuerdo al parámetro recibido.-
+            
+            Arroja las siguientes excepciones:
+            
+            IdNoValidoException(): si el Id recibido es menor o igual a cero (0).-
+            CodigoPostalNoEncontradoException(): si no puede encontrarse un código postal que responda al Id recibido.-
+            </summary>
+            <param name="idBuscado">Id del código postal a recuperar</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.CodigoPostal.Obtener(System.Int16)">
+            <summary>
+            Devuelve una lista de objetos Código Postal conteniendo los coincidentes con el
+            código buscado. De no encontrar coincidencias, se devuelve la lista vacía.-
+            
+            Arroja las siguientes excepciones:
+            
+            CodigoPostalNoValidoException(): si el código recibido es menor a 1000 ó  mayor a 9999.-
+            </summary>
+            <param name="codigoBuscado">Código Postal buscado.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.CodigoPostal.Obtener(System.String)">
+            <summary>
+            Devuelve una lista de objetos Código Postal conteniendo los pertenecientes a la
+            provincia cuya letra se recibe como parámetro.-
+            
+            La lista se ordena por código postal y de no encontrar coincidencias se devuelve vacía.-
+            
+            Arroja las siguientes excepciones:
+            
+            ProvinciaNoValidaException(): si no se especifica la letra de la provincia.-
+            ProvinciaNoEncontradaException(): si no existe una provincia asociada a la letra recibida como parámetro.-
+            </summary>
+            <param name="letraPcia">Letra de la provincia cuyos códigos postales se desean recuperar.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.CodigoPostal.Obtener(System.String,System.Boolean)">
+            <summary>
+            Devuelve una lista de objetos Código Postal conteniendo los pertenecientes a la provincia cuya letra se recibe 
+            como parámetro. De no encontrar coincidencias, se devuelve la lista vacía.-
+            
+            El orden de los resultados (Codigo Postal / Localidad) se establecerá de acuerdo al valor del parámetro especificado (false / true).-
+            
+            Arroja las siguientes excepciones:
+            
+            ProvinciaNoValidaException(): si no se especifica la letra de la provincia.-
+            ProvinciaNoEncontradaException(): si no existe una provincia asociada al caracter recibido como parámetro.-
+            </summary>
+            <param name="letraPcia">Letra de la provincia cuyos códigos postales se desean recuperar.-</param>
+            <param name="ordenPorLocalidad">Indica los resultados se ordenan por localidad/código postal o sólo por código postal.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.CodigoPostal.ObtenerPorLocalidad(System.String)">
+            <summary>
+            Devuelve una lista de objetos Código Postal conteniendo los pertenecientes a la localidad cuyo nombre se recibe 
+            como parámetro. De no encontrar coincidencias, se devuelve la lista vacía.-
+            
+            Arroja las siguientes excepciones:
+            
+            LocalidadNoValidaException(): si el nombre de localidad recibido tiene una longitud igual a cero (0).-
+            </summary>
+            <param name="localidadBuscada">Nombre de la localidad</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.CodigoPostal.ObtenerPorLocalidad(System.String,System.String)">
+            <summary>
+            Devuelve una lista de objetos Código Postal conteniendo los pertenecientes a la localidad cuyo nombre se recibe 
+            como parámetro pero acota la búsqueda a la provincia cuya letra también se recibe. De no encontrar coincidencias,
+            se devuelve la lista vacía.-
+            
+            Arroja las siguientes excepciones:
+            
+            LocalidadNoValidaException(): si el nombre de localidad recibido tiene una longitud igual a cero (0).-
+            ProvinciaNoValidaException(): si no se informa la letra de la provincia en la que se desea realizar la búsqueda.-
+            ProvinciaNoEncontradaException(): si no existe una provincia asociada a la letra recibida como parámetro.-
+            </summary>
+            <param name="localidadBuscada">Nombre de la localidad</param>
+            <param name="letraPcia">Letra de la provincia a la que se acota la búsqueda.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.CodigoPostal.ObtenerPorLocalidad(System.String,Trinidad.DatosComunes.OpcionesDeBusqueda)">
+            <summary>
+            Devuelve una lista de objetos Código Postal conteniendo los pertenecientes a la localidad cuyo nombre se recibe 
+            como parámetro y permite especificar el tipo de búsqueda que se realizará. De no encontrar coincidencias, 
+            se devuelve la lista vacía.-
+            
+            Arroja las siguientes excepciones:
+            
+            LocalidadNoValidaException(): si el nombre de localidad recibido tiene una longitud igual a cero (0).-
+            </summary>
+            <param name="localidadBuscada">Nombre de la localidad</param>
+            <param name="opcionDeBusqueda">Tipo de búsqueda a realizar.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.CodigoPostal.ObtenerPorLocalidad(System.String,System.String,Trinidad.DatosComunes.OpcionesDeBusqueda)">
+            <summary>
+            Devuelve una lista de objetos Código Postal conteniendo los pertenecientes a la localidad cuyo nombre se recibe 
+            como parámetro pero acota la búsqueda a una única provincia y permite especificar el tipo de búsqueda que se 
+            realizará. De no encontrar coincidencias, se devuelve la lista vacía.-
+            
+            Arroja las siguientes excepciones:
+            
+            LocalidadNoValidaException(): si el nombre de localidad recibido tiene una longitud igual a cero (0).-
+            ProvinciaNoValidaException(): si no se informa la letra de la provincia en la que se desea realizar la búsqueda.-
+            ProvinciaNoEncontradaException(): si no existe una provincia asociada a la letra recibida como parámetro.-
+            </summary>
+            <param name="localidadBuscada">Nombre de la localidad</param>
+            <param name="letraPcia">Letra de la provincia a la que se acota la búsqueda.-</param>
+            <param name="opcionDeBusqueda">Tipo de búsqueda a realizar.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.CodigoPostal.obtenerPorLocalidad(System.String,System.String,Trinidad.DatosComunes.OpcionesDeBusqueda)">
+            <summary>
+            Busca los códigos postales para los parámetros recibidos (localidad y provincia) de acuerdo al tipo de búsqueda 
+            que se especifique. Arma con los resultados la lista que se deberá devolver.-
+            </summary>
+            <param name="localidadBuscada">Nombre de la localidad</param>
+            <param name="idProvincia">Letra de la provincia a la que se acota la búsqueda.-</param>
+            <param name="opcionDeBusqueda">Tipo de búsqueda a realizar.-</param>
+        </member>
+        <member name="P:Trinidad.DatosComunes.CodigoPostal.Id">
+            <summary>
+            Obtiene el Id del código postal.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.CodigoPostal.Codigo">
+            <summary>
+            Obtiene el Código Postal.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.CodigoPostal.Localidad">
+            <summary>
+            Obtiene el nombre de la localidad del código postal.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.CodigoPostal.Provincia">
+            <summary>
+            Obtiene el nombre de la provincia a la que pertenece el código postal.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.CodigoPostal.LetraProvincia">
+            <summary>
+            Obtiene la letra de la provincia a la que pertenece el código postal.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.CodigoPostal.Observaciones">
+            <summary>
+            Obtiene las observaciones registradas para el código postal.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.Funciones">
+            <summary>
+            Agrupa funciones comunes que se utilizan en todos los desarrollos.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Funciones.ConvertImageToByteArray(System.Drawing.Image,System.Drawing.Imaging.ImageFormat)">
+            <summary>
+            Converts an image into an array of bytes.-
+            </summary>
+            <param name="imageToConvert"></param>
+            <param name="formatOfImage"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Funciones.ConvertByteArrayToImage(System.Byte[])">
+            <summary>
+            Converts an array of bytes into a bitmap image.-
+            </summary>
+            <param name="aByteArray"></param>
+            <returns></returns>
+        </member>
+        <member name="T:Trinidad.DatosComunes.Provincia">
+            <summary>
+            Representa una provincia almacenada en el sistema y permite el acceso a las funciones para el manejo de las mismas.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Provincia.letra">
+            <summary>
+            Letra que identifica a la provincia.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Provincia.nombre">
+            <summary>
+            Nombre de la provincia.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Provincia.#ctor(System.String)">
+            <summary>
+            Constructor. Inicializa una nueva instancia de la clase Provincia a partir de la letra recibida como parámetro .-
+            
+            Arroja las siguientes excepciones:
+            
+            IdNoValidoException(): si no se informa la letra de la provincia a buscar.-
+            ProvinciaNoEncontradaException(): si no puede encontrarse una provincia identificada con la letra recibida.-
+            </summary>
+            <param name="letraBuscada">Letra de la provincia buscada.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Provincia.Obtener">
+            <summary>
+            Devuelve una estructura del tipo Dictionary con la letra (Id) de cada provincia como Clave y el nombre como Valor.-
+            
+            La misma se ordenará por Letra y si no hubiese provincias registradas, se devolverá vacía.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Provincia.Obtener(System.Boolean)">
+            <summary>
+            Devuelve una estructura del tipo Dictionary con la letra  (Id) de cada provincia como Clave y el nombre como Valor.-
+            
+            La misma se ordenará por la Letra ó el Nombre de las provincias de acuerdo al valor del parámetro recibido (true ó false)
+            y si no hubiese provincias registradas, se devolverá vacía.-
+            </summary>
+            <param name="ordenarPorId">Determina si el resultado debe devolverse ordenado por Id (true) ó por Nombre (false) de provincia.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Provincia.Obtener(System.Boolean,System.Boolean)">
+            <summary>
+            Devuelve una estructura del tipo Dictionary con la letra  (Id) de cada provincia como Clave y el nombre como Valor.-
+            
+            La misma se ordenará por la Letra ó el Nombre de las provincias de acuerdo al valor del parámetro recibido (true ó false) 
+            y si no hubiese provincias registradas, se devolverá vacía.-
+            </summary>
+            <param name="ordenarPorId">Determina si el resultado debe devolverse ordenado por Id (true) ó por Nombre (false) de provincia.-</param>
+            <param name="devolverEnMayusculas">Determina si los nombres de provincias deben estar en mayúsculas (true) o no (false).-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Provincia.ObtenerLetra(System.String)">
+            <summary>
+            Obtiene la letra que identifica a la provincia cuyo nombre se recibe como parámetro. Arroja las siguientes excepciones:
+            
+            NombreNoValidoException(): si no se informa el nombre de la provincia buscada.-
+            ProvinciaNoEncontradaException(): si no se encuentra una provincia con el nombre especificado.-
+            </summary>
+            <param name="nombreProvincia">Nombre de la provincia cuya letra se busca.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Provincia.ObtenerNombres">
+            <summary>
+            Devuelve una lista con los nombres de las provincias almacenadas en el sistema ordenándolos en forma alfabética.-
+            
+            Si no hubiese provincias registradas, la lista se devolverá vacía.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Provincia.ObtenerNombres(System.Boolean)">
+            <summary>
+            Devuelve una lista con los nombres de las provincias almacenadas en el sistema ordenándolos en forma 
+            alfabética, permitiendo especificar si los nombres se devueven en mayúsculas (true) o no (false).-
+            
+            Si no hubiese provincias registradas, la lista se devolverá vacía.-
+            </summary>
+            <param name="devolverEnMayusculas">Indica si los nombres devueltos deben estar en mayúsculas o no.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Provincia.ObtenerNombre(System.String)">
+            <summary>
+            Devuelve el nombre de la provincia cuya letra se recibe como parámetro.-
+            
+            Arroja las siguientes excepciones:
+            
+            IdNoValidoException(): si no se informa la letra de la provincia a buscar.-
+            ProvinciaNoEncontradaException(): si no puede encontrarse una provincia identificada con la letra recibida.-
+            </summary>
+            <param name="letraDeProvincia">Letra de la provincia cuyo nombre se busca.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Provincia.ObtenerNombre(System.String,System.Boolean)">
+            <summary>
+            Devuelve el nombre de la provincia cuya letra se recibe como parámetro
+            
+            Arroja las siguientes excepciones:
+            
+            IdNoValidoException(): si no se informa la letra de la provincia a buscar.-
+            ProvinciaNoEncontradaException(): si no puede encontrarse una provincia identificada con la letra recibida.-
+            </summary>
+            <param name="letraDeProvincia">Letra de la provincia cuyo nombre se busca.-</param>
+            <param name="devolverEnMayusculas">Indica si el nombres que se devuelve debe estar en mayúsculas (true) o no (false).-</param>
+        </member>
+        <member name="P:Trinidad.DatosComunes.Provincia.Letra">
+            <summary>
+            Obtiene la que identifica a la provincia.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.Provincia.Nombre">
+            <summary>
+            Obtiene el nombre de la provincia.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.ApellidoNoValidoException">
+            <summary>
+            Excepcion que se produce cuando se detecta que un apellido no es válido.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.NombreNoValidoException">
+            <summary>
+            Excepcion que se produce cuando se detecta que un nombre no es válido.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.IdNoValidoException">
+            <summary>
+            Excepcion que se produce cuando se detecta que un Id no es válido.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.EstadoNoValidoException">
+            <summary>
+            Excepción que se produce al detectar un estado o una transición no valida.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.RangoDeFechasNoValidoException">
+            <summary>
+            Excepción que se produce cuando se detecta un rango de fechas no válido.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.RangoHorarioNoValidoException">
+            <summary>
+            Excepción que se produce cuando se detecta el rango de horas no válido.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.FechaNoValidaException">
+            <summary>
+            Excepción que se produce cuando se detecta una fecha no válida.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.HoraNoValidaException">
+            <summary>
+            Excepción que se produce cuando se detecta una hora no válida.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.DatosDeInicializacionNoValidosException">
+            <summary>
+            Excepción que se produce cuando se detectan datos de inicialización no válidos.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.ProvinciaNoEncontradaException">
+            <summary>
+            Excepción que se produce cuando no se encuentra una provincia que coincida con el argumento utilizado para la búsqueda.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.ProvinciaNoValidaException">
+            <summary>
+            Excepción que se produce cuando se detecta una letra de provincia inválida.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.CodigoPostalNoEncontradoException">
+            <summary>
+            Excepción que se produce cuando no se puede hallar un código postal.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.CodigoPostalNoValidoException">
+            <summary>
+            Excepción que se produce cuando se detecta un código postal inválido.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.LocalidadNoValidaException">
+            <summary>
+            Excepción que se proudce cuando se detecta una localidad no válida.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.DireccionNoValidaException">
+            <summary>
+            Excepción que se produce cuando se detecta una dirección no válida ó nula.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.DireccionNoEncontradaException">
+            <summary>
+            Excepción que se produce cuando no se puede hallar una dirección.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.CalleVaciaException">
+            <summary>
+            Excepción que se produce cuando no se informa la calle de una dirección.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.AlturaNoValidaException">
+            <summary>
+            Excepción que se produce cuando se especifica una altura de calle no válida para una dirección.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.PisoNoValidoException">
+            <summary>
+            Excepción que se produce cuando se especifica un valor no válido para el piso de una dirección.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.DepartamentoNoValidoException">
+            <summary>
+            Excepción que se produce cuando se especifica un valor no válido para el departamento de una dirección.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.OpcionesDeBusqueda">
+            <summary>
+            Opciones para las búsquedas de cadenas.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.OpcionesDeBusqueda.IgualArgumento">
+            <summary>
+            Indica que la búsqueda debe retornar los datos que sean iguales al argumento especificado.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.OpcionesDeBusqueda.ContieneArgumento">
+            <summary>
+            Indica que la búsqueda debe retornar los datos que contengan al argumento especificado.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.OpcionesDeBusqueda.ComienzaConArgumento">
+            <summary>
+            Indica que la búsqueda debe retornar los datos que comiencen con el argumento especificado.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.OpcionesDeBusqueda.FinalizaConArgumento">
+            <summary>
+            Indica que la búsqueda debe retornar los datos que finalicen con el argumento especificado.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.Operaciones">
+            <summary>
+            Operaciones que se realizan.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.Constantes">
+            <summary>
+            Constantes Comunes.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.Infinito">
+            <summary>
+            ÿÿÿÿ
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.Todas">
+            <summary>
+            *Todas
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.Todos">
+            <summary>
+            *Todos
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.Ninguna">
+            <summary>
+            *Ninguna.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.Ninguno">
+            <summary>
+            *Ninguna
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.LongitudMaximaParaObservaciones">
+            <summary>
+            Longitud Máxima para Observaciones.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Constantes.SeparadorDeFecha">
+            <summary>
+            Obtiene el caracter que se usará en el sistema como separador de los componentes de una fecha.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Constantes.SeparadorDeHora">
+            <summary>
+            Obtiene el caracter que se usará en el sistema como separador de los componentes de una hora.-
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Constantes.MascaraDeFechaParaGrabacion">
+            <summary>
+            Devuelve la máscara a utilizar por las fechas en las operaciones de grabación en la BD.-
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Constantes.MascaraDeFechaParaGrabacion(System.Boolean)">
+            <summary>
+            Devuelve la máscara a utilizar por las fechas en las operaciones de grabación en la BD.-
+            </summary>
+            <param name="descartarParteHoraria">Indica si debe descartarse la parte horaria de la máscara  a devolver.-</param>
+            <returns></returns>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Constantes.MascaraDeFechaParaVisualizacion">
+            <summary>
+            Obtiene la máscara que utilizará el sistema para usar en la visualización de las fechas.-
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Constantes.MascaraDeHoraParaVisualizacion">
+            <summary>
+             Obtiene la máscara que utilizará el sistema para usar en la visualización de las fechas.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Constantes.MascaraDeFechaHoraParaVisualizacion">
+            <summary>
+            Obtiene la máscara que utilizará el sistema para usar en la visualización de fechas y horas.-
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:Trinidad.DatosComunes.Constantes.Operaciones">
+            <summary>
+            Lista de operaciones para las cuales debe realizarse la validación previa.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.Constantes.Tareas">
+            <summary>
+            Tareas a realizar en la base de datos con los componentes de una lista.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.Tareas.Ninguna">
+            <summary>
+            No realizar ninguna acción en la base de datos.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.Tareas.Insertar">
+            <summary>
+            Insertar en la base de datos los registros correspondientes.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.Tareas.Eliminar">
+            <summary>
+            Eliminar de la base de datos los registros correspondientes.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Constantes.Tareas.NoInsertar">
+            <summary>
+            No insertar en la base de datos el registro correspondiente.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.Direccion">
+            <summary>
+            Representa una dirección almacenada en el sistema.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Direccion.id">
+            <summary>
+            Id de la dirección.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Direccion.calle">
+            <summary>
+            Nombre de la calle para la dirección.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Direccion.altura">
+            <summary>
+            Altura de la calle de la dirección.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Direccion.piso">
+            <summary>
+            Piso de la dirección.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Direccion.departamento">
+            <summary>
+            Departamento de la dirección.-
+            </summary>
+        </member>
+        <member name="F:Trinidad.DatosComunes.Direccion.codigoPostal">
+            <summary>
+            Código Postal de la dirección.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.#ctor(System.String,System.String,System.String,System.String,System.Int32)">
+            <summary>
+            Constructor. Genera una nueva instancia de la clase a partir de los datos recibidos como parametros y 
+            la persiste otorgandole un ID único.-
+            
+            Arroja las siguientes excepciones:
+            
+            CalleVaciaException(): si no se ha informado el nombre de la calle.-
+            NombreNoValidoException(): si el nombre de la calle excede la longitud máxima establecida.-
+            AlturaNoValidaException(): si la longitud del parámetro recibido es mayor a la máxima establecida.-
+            PisoNoValidoException(): si la longitud del parámetro recibido es mayor a la máxima establecida.-
+            DepartamentoNoValidoException(): si la longitud del parámetro recibido es mayor a la máxima establecida.-
+            IdNoValidoException(): si el el Id recibido para el código postal es menor o igual a cero (0).-
+            CodigoPostalNoEncontradoException(): Si no puede encontrarse un código postal para el Id recibido.-
+            </summary>
+            <param name="calle">Nombre de la calle para la dirección.-</param>
+            <param name="altura">Altura de la calle para la dirección.-</param>
+            <param name="piso">Número de piso de la dirección.-</param>
+            <param name="departamento">Identificación del departamento para la dirección.-</param>
+            <param name="idCodigoPostal">Identificador del Código Postal para la dirección</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.#ctor(System.String,System.String,System.Int32)">
+            <summary>
+            Constructor. Genera una nueva instancia de la clase a partir de los datos recibidos como parametros y la persiste otorgandole un ID único.-
+            
+            Arroja las siguientes excepciones:
+            
+            CalleVaciaException(): si no se ha informado el nombre de la calle.-
+            NombreNoValidoException(): si el nombre de la calle excede la longitud máxima establecida.-
+            AlturaNoValidaException(): si la longitud del parámetro recibido es mayor a la máxima establecida.-
+            IdNoValidoException(): si el el Id recibido para el código postal es menor o igual a cero (0).-
+            CodigoPostalNoEncontradoException(): Si no puede encontrarse un código postal para el Id recibido.-
+            </summary>
+            <param name="calle">Nombre de la calle para la dirección.-</param>
+            <param name="altura">Altura de la calle para la dirección.-</param>
+            <param name="idCodigoPostal">Identificador del Código Postal para la dirección</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.#ctor(System.Int32)">
+            <summary>
+            Constructor: Devuelve una nueva instancia de la clase inicializada con los datos obtenidos a partir del 
+            Id recibido como parámetro. Arroja las siguientes excepciones:
+            
+            IdNoValidoException(): si el Id recibido es menor o igual a cero (0).-
+            DireccionNoEncontradaException(): si no puede encontrarse una dirección con el Id recibido.-
+            CodigoPostalNoEncontradoException(): si no se puede encontrar un Código Postal que responda al ID almacenado con la dirección.-
+            </summary>
+            <param name="idBuscado">Id de la dirección a recuperar.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.Obtener">
+            <summary>
+            Devuelve una lista con todas las direcciones existentes en el sistema. En el caso en que no se encuentre ninguna, 
+            se devolverá la lista vacía.-
+            </summary>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.Obtener(System.String)">
+            <summary>
+            Devuelve una lista con las direcciones existentes en el sistema cuya dirección coincida, total o parcialmente, con el 
+            parámetro recibido. En el caso en que ninguna dirección cumpla el criterio, se devolverá la lista vacía.-
+            
+            Arroja las siguientes excepciones:
+            
+            NombreNoValidoException(): si el nombre de calle por el que se desea buscar tiene una longitud menor a cero (0) o mayor a veinticinco (25).-
+            </summary>
+            <param name="nombreDeCalle">Nombre de la calle que la dirección debe tener para ser seleccionada.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.Obtener(Trinidad.DatosComunes.Provincia)">
+            <summary>
+            Devuelve una lista con las direcciones existentes en el sistema para la provincia recibida como parámetro.-
+            En el caso en que ninguna dirección cumpla el criterio, se devolverá la lista vacía.-
+            
+            Arroja las siguientes excepciones:
+            
+            ProvinciaNoValidaException(): si la provincia recibida no es válida o es nula.-
+            </summary>
+            <param name="provincia">Provincia de la cual se deben devolver las direcciones.-</param>
+            <returns></returns>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.Obtener(System.String,Trinidad.DatosComunes.Provincia)">
+            <summary>
+            Devuelve una lista con las direcciones existentes en el sistema cuya dirección coincida, total o parcialmente, con el 
+            parámetro recibido y que pertenezcan a la provincia también recibida. En el caso en que ninguna dirección cumpla estos
+            criterios, se devolverá la lista vacía.-
+            
+            Arroja las siguientes excepciones:
+            
+            NombreNoValidoException(): si el nombre de calle por el que se desea buscar tiene una longitud menor a cero (0) o mayor a veinticinco (25).-
+            ProvinciaNoValidaException(): si la provincia recibida no es válida.-
+            </summary>
+            <param name="nombreDeCalle">Nombre de la calle que la dirección debe tener para ser seleccionada.-</param>
+            <param name="provincia">Provincia a la que debe pertenecer la dirección.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.CambiarCodigoPostal(Trinidad.DatosComunes.CodigoPostal)">
+            <summary>
+            Cambia el código postal de la dirección por el nuevo recibido como parámetro.-
+            </summary>
+            <param name="nuevoCodigoPostal">Nuevo código postal para la dirección.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.CambiarCalle(System.String)">
+            <summary>
+            Cambia la calle de la dirección por la nueva que se recibe como parámetro. 
+            Arroja las siguientes excepciones:
+            
+            NombreNoValidoException(): si la longitud del parámetro recibido es menor o igual a cero (0) ó mayor a la máxima establecida.-
+            </summary>
+            <param name="nuevaCalle">Nombre de la nueva calle.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.CambiarAltura(System.String)">
+            <summary>
+            Cambia la altura de la calle en la dirección por la nueva que se recibe como parámetro. Arroja las siguientes 
+            excepciones.-
+            AlturaDeCalleNoValidaException(): Si la longitud del parámetro recibido es mayor a la máxima establecida.- 
+            </summary>
+            <param name="nuevaAltura"></param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.CambiarPiso(System.String)">
+            <summary>
+            Cambia el piso de la dirección por el nuevo que se recibe como parámetro.
+            Arroja las siguientes excepciones:
+            
+            PisoNoValidoException(): Si la longitud del parámetro recibido es mayor a la máxima establecida.--
+            </summary>
+            <param name="nuevoPiso">Nuevo piso para la dirección.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.CambiarDepartamento(System.String)">
+            <summary>
+            Cambia el departamento de la dirección por el nuevo que se recibe como
+            parámetro. Arroja las siguientes excepciones:
+            
+            DepartamentoNoValidoException(): Si la longitud del parámetro recibido es mayor a la máxima establecida.-
+            </summary>
+            <param name="nuevoDepartamento">Nuevo departamento para la dirección.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.VerificarExistencia(System.String,System.String,System.String,System.String,System.Int32)">
+            <summary>
+            Verifica si existe una dirección formada por los parámetros recibidos; devuelve un valor Verdadero si la encuentra o un falso si no puede hacerlo.-
+            </summary>
+            <param name="calle">Calle de la dirección a verificar.-</param>
+            <param name="altura">Altura de la calle de la dirección a verificar.-</param>
+            <param name="piso">Piso de la dirección a verificar.-</param>
+            <param name="departamento">Departamento de la dirección a verificar.-</param>
+            <param name="idCodigoPostal">ID del Código Postal de la dirección a verificar.-</param>
+            <returns></returns>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.Eliminar(System.Int32)">
+            <summary>
+            Elimina la dirección cuyo Id se recibe como parámetro. Arroja las siguientes excepciones:
+            
+            IdNoValidoException(): Si el Id recibido es menor o igual a cero.-
+            DireccionNoEncontradaException(): Si no puede encontrarse una dirección con el ID recibido.-
+            </summary>
+            <param name="idParaEliminar">Id de la dirección que se desea eliminar.-</param>
+        </member>
+        <member name="M:Trinidad.DatosComunes.Direccion.ToString">
+            <summary>
+            Devuelve la dirección en un cadena con el formato de una dirección postal de cuatro (4) líneas para facilitar su 
+            visualización y/ó impresión.-
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Trinidad.DatosComunes.Direccion.Id">
+            <summary>
+            Obtiene el ID de la dirección.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.Direccion.Calle">
+            <summary>
+            Obtiene el nombre de la calle de la dirección.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.Direccion.Altura">
+            <summary>
+            Obtiene la altura de la dirección.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.Direccion.Piso">
+            <summary>
+            Obtiene el piso de la dirección.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.Direccion.Departamento">
+            <summary>
+            Obtiene el departamento de la dirección.-
+            </summary>
+        </member>
+        <member name="P:Trinidad.DatosComunes.Direccion.CodigoPostal">
+            <summary>
+            Obtiene el Código Postal de la dirección.-
+            </summary>
+        </member>
+        <member name="T:Trinidad.DatosComunes.Persona">
+            <summary>
+            Modela una persona registrada en el sistema.-
+            </summary>
+        </member>
+    </members>
+</doc>
